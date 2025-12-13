@@ -1,4 +1,5 @@
-import 'package:ecommerce/Screens/MainScreen.dart';
+
+import 'package:ecommerce/Screens/HomeScreen.dart';
 import 'package:ecommerce/Widgets/Custom_Scafold.dart';
 import 'package:flutter/material.dart';
 class SigninScreen extends StatefulWidget {
@@ -111,9 +112,10 @@ width: double.infinity,
 height: 50,
 child: ElevatedButton(
 onPressed: () {
-if (_formSignInKey.currentState!.validate()) {
- Navigator.push(context, MaterialPageRoute(builder: (e)=>MainScreen()));
-}
+   Navigator.push(
+  context,
+  MaterialPageRoute(builder: (context) => Homescreen()),
+);
 },
 style: ElevatedButton.styleFrom(
 shape: RoundedRectangleBorder(
