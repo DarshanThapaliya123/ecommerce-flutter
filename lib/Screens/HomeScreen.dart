@@ -1,5 +1,11 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:ecommerce/Admin/Add%20Product.dart';
+import 'package:ecommerce/Screens/AllProduct.dart';
 import 'package:ecommerce/Screens/All_categories.dart';
+import 'package:ecommerce/Screens/Productdetails.dart';
 import 'package:ecommerce/Screens/Profile.dart';
+import 'package:ecommerce/Service/CategoriesDatabase.dart';
+import 'package:ecommerce/Service/ProductDatabase.dart';
 import 'package:ecommerce/Widgets/Categories_custom.dart';
 import 'package:ecommerce/Widgets/custom_data.dart';
 import 'package:flutter/material.dart';
@@ -29,7 +35,10 @@ class Homescreen extends StatelessWidget {
                     children: [
                       GestureDetector(
                         onTap: () {
-                          Navigator.push(context, MaterialPageRoute(builder:(context)=>Profile()));
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => Profile()),
+                          );
                         },
                         child: CircleAvatar(
                           backgroundColor: const Color(0xfec3e703),
@@ -176,53 +185,38 @@ class Homescreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  SizedBox(
-                    height: 120,
-                    child: ListView(
-                      scrollDirection: Axis.horizontal,
-                      children: [
-                        Categories(
-                          imagepath: "assets/images/iphoness.png",
-                          texts: "Phones",
-                        ),
-                        SizedBox(width: 20),
-                        Categories(
-                          imagepath: "assets/images/cameras.jpg",
-                          texts: "Cameras",
-                        ),
-                        SizedBox(width: 20),
-                        Categories(
-                          imagepath: "assets/images/Consoles.png",
-                          texts: "Console",
-                        ),
-                        SizedBox(width: 20),
-                        Categories(
-                          imagepath: "assets/images/laptops.jpg",
-                          texts: "Laptop",
-                        ),
-                        SizedBox(width: 20),
-                        Categories(
-                          imagepath: "assets/images/headphones.jpg",
-                          texts: "HeadPhone",
-                        ),
-                        SizedBox(width: 20),
-                        Categories(
-                          imagepath: "assets/images/iphoness.png",
-                          texts: "Phones",
-                        ),
-                        SizedBox(width: 20),
-                        Categories(
-                          imagepath: "assets/images/iphoness.png",
-                          texts: "Phones",
-                        ),
-                        SizedBox(width: 20),
-                        Categories(
-                          imagepath: "assets/images/iphoness.png",
-                          texts: "Phones",
-                        ),
-                      ],
-                    ),
-                  ),
+                   SizedBox(
+                    height: 150,
+                     child: StreamBuilder(
+                        stream: Categoriesdatabase().CReadings(),
+                        builder: (builder, snapshot) {
+                          if (snapshot.hasData) {
+                            List Data = snapshot.data!.docs;
+                            return ListView.builder(
+                              
+                              itemCount: 8,
+                              scrollDirection: Axis.horizontal,
+                              itemBuilder: (context, index) {
+                                DocumentSnapshot eachdoc = Data[index];
+                                String id = eachdoc.id;
+                                Map<String, dynamic> map =
+                                    eachdoc.data() as Map<String, dynamic>;
+                                String Name = map["Name"];
+                                
+                                String image = map["Image"];
+                              
+                                return Padding(
+                                  padding: const EdgeInsets.all(10),
+                                  child: Categories(imagepath: image, texts: Name),
+                                );
+                              },
+                            );
+                          } else {
+                            return Center(child: CircularProgressIndicator());
+                          }
+                        },
+                      ),
+                   ),
                   Row(
                     children: [
                       Padding(
@@ -252,7 +246,9 @@ class Homescreen extends StatelessWidget {
                         child: Row(
                           children: [
                             TextButton(
-                              onPressed: () {},
+                              onPressed: () {
+                                Navigator.push(context, MaterialPageRoute(builder: (context)=>Allproduct()));
+                              },
                               child: Text(
                                 "See all",
                                 style: TextStyle(fontSize: 12),
@@ -269,19 +265,39 @@ class Homescreen extends StatelessWidget {
                   ),
                   SizedBox(height: 10),
                   Expanded(
-                    child: GridView.count(
-                      crossAxisCount: 2,
-                      crossAxisSpacing: 1,
-                      mainAxisSpacing: 1,
-                      childAspectRatio: 0.9,
-                      children: [
-                        CustomData(testss: "128GB Nature Titanium", imgsrc: "assets/images/iphoness.png", texts: "Apple IPhone 15 Pro"),
-                        CustomData(testss: "True Wireless Black", imgsrc: "assets/images/hp.png", texts: "Samsung Galaxy Buds Pro"),
-                        CustomData(testss: "128GB Nature Titanium", imgsrc: "assets/images/iphoness.png", texts: "Apple IPhone 15 Pro"),
-                        CustomData(testss: "True Wireless Black", imgsrc: "assets/images/hp.png", texts: "Samsung Galaxy Buds Pro"),
-                        CustomData(testss: "128GB Nature Titanium", imgsrc: "assets/images/iphoness.png", texts: "Apple IPhone 15 Pro"),
-                        CustomData(testss: "True Wireless Black", imgsrc: "assets/images/hp.png", texts: "Samsung Galaxy Buds Pro")
-                      ],
+                    child: StreamBuilder(
+                      stream: Productdatabase().Readings(),
+                      builder: (builder, snapshot) {
+                        if (snapshot.hasData) {
+                          List Data = snapshot.data!.docs;
+                          return GridView.builder(
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 2, // 2 columns
+                                  mainAxisSpacing: 1,
+                                  crossAxisSpacing: 1,
+                                  childAspectRatio: 0.7,
+                                ),
+                            itemCount: 6,
+                            scrollDirection: Axis.vertical,
+                            itemBuilder: (context, index) {
+                              DocumentSnapshot eachdoc = Data[index];
+                              String id = eachdoc.id;
+                              Map<String, dynamic> map =
+                                  eachdoc.data() as Map<String, dynamic>;
+                              String Name = map["Name"];
+                              String Price = map["Price"];
+                              String description = map["description"];
+                              String Category = map["Category"];
+                              String image = map["Image"];
+                              String Subcategory = map["SubCategory"];
+                              return CustomData(testss: Price, imgsrc: image, texts: Name);
+                            },
+                          );
+                        } else {
+                          return Center(child: CircularProgressIndicator());
+                        }
+                      },
                     ),
                   ),
                 ],
@@ -290,6 +306,17 @@ class Homescreen extends StatelessWidget {
           ),
         ],
       ),
+      floatingActionButton: GestureDetector(
+        onTap: () {
+          Navigator.push(context, MaterialPageRoute(builder: (context)=>AddProduct()));
+        },
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.red,
+            borderRadius: BorderRadius.circular(16)
+          ),
+          child: Icon(Icons.add)))
     );
+
   }
 }

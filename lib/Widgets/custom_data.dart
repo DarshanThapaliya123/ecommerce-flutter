@@ -1,3 +1,4 @@
+import 'package:ecommerce/Admin/Update%20Product.dart';
 import 'package:ecommerce/Screens/Productdetails.dart';
 import 'package:flutter/material.dart';
 
@@ -8,6 +9,7 @@ class CustomData extends StatelessWidget {
     required this.texts,
     super.key,
   });
+
   final String imgsrc;
   final String texts;
   final String testss;
@@ -15,21 +17,52 @@ class CustomData extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min, // 🔑
       children: [
-        Container(
-          height: 150,
-          decoration: BoxDecoration(
-            color: const Color.fromARGB(255, 221, 208, 208),
+        AspectRatio(
+          aspectRatio: 2, // square image for grid
+          child: ClipRRect(
             borderRadius: BorderRadius.circular(12),
+            child: Image.network(
+              imgsrc,
+              height: 150,
+            ),
           ),
-          child: Image.asset(imgsrc,height: 146,),
         ),
-        GestureDetector(
-          onTap: (){
-            Navigator.push(context, MaterialPageRoute(builder: (context)=>Productdetails()));
-          },
-          child: Text(texts)),
-        Text(testss),
+        const SizedBox(height: 6),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Center(
+            child: Text(
+              texts,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 2),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Center(
+            child: Text(
+              testss,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ),
+        
+        
+        
       ],
     );
   }
