@@ -1,8 +1,10 @@
 import 'package:ecommerce/Authentication/Signin.dart';
+import 'package:ecommerce/Service/Loginsignupfirebase.dart';
 import 'package:ecommerce/Widgets/Custom_Scafold.dart';
 import 'package:flutter/material.dart';
 class SignupScreen extends StatefulWidget {
-const SignupScreen({super.key});
+ SignupScreen({super.key});
+
 
 @override
 State<SignupScreen> createState() => _SignupScreenState();
@@ -11,6 +13,10 @@ State<SignupScreen> createState() => _SignupScreenState();
 class _SignupScreenState extends State<SignupScreen> {
 final _formSignUpKey = GlobalKey<FormState>();
 bool acceptTerms = false;
+TextEditingController Name =  TextEditingController();
+TextEditingController email = TextEditingController();
+TextEditingController Password = TextEditingController();
+ 
 
 @override
 Widget build(BuildContext context) {
@@ -41,6 +47,7 @@ key: _formSignUpKey,
 child: Column(
 children: [
 TextFormField(
+  controller: Name,
 validator: (value) {
 if (value == null || value.isEmpty) {
 return 'Please enter your full name';
@@ -57,6 +64,8 @@ borderRadius: BorderRadius.circular(10),
 ),
 SizedBox(height: 20),
 TextFormField(
+  controller:email,
+  
 validator: (value) {
 if (value == null || value.isEmpty) {
 return 'Please enter your email';
@@ -73,6 +82,7 @@ borderRadius: BorderRadius.circular(10),
 ),
 SizedBox(height: 20),
 TextFormField(
+  controller: Password,
 obscureText: true,
 validator: (value) {
 if (value == null || value.isEmpty) {
@@ -92,6 +102,7 @@ borderRadius: BorderRadius.circular(10),
 ),
 SizedBox(height: 20),
 TextFormField(
+  controller: Password,
 obscureText: true,
 validator: (value) {
 if (value == null || value.isEmpty) {
@@ -133,6 +144,7 @@ height: 50,
 child: ElevatedButton(
 onPressed: () {
 if (_formSignUpKey.currentState!.validate()) {
+  Signup(email.text, Password.text);
 if (!acceptTerms) {
 ScaffoldMessenger.of(context).showSnackBar(
 SnackBar(

@@ -1,5 +1,6 @@
 
 import 'package:ecommerce/Screens/HomeScreen.dart';
+import 'package:ecommerce/Service/Loginsignupfirebase.dart';
 import 'package:ecommerce/Widgets/Custom_Scafold.dart';
 import 'package:flutter/material.dart';
 class SigninScreen extends StatefulWidget {
@@ -12,6 +13,9 @@ State<SigninScreen> createState() => _SigninScreenState();
 class _SigninScreenState extends State<SigninScreen> {
 final _formSignInKey = GlobalKey<FormState>();
 bool rememberPassword = false;
+TextEditingController Name =  TextEditingController();
+TextEditingController email = TextEditingController();
+TextEditingController Password = TextEditingController();
 
 @override
 Widget build(BuildContext context) {
@@ -50,6 +54,7 @@ color: Colors.black87,
 ),
 SizedBox(height: 30),
 TextFormField(
+  controller: email,
 validator: (value) {
 if (value == null || value.isEmpty) {
 return 'Please enter Email';
@@ -66,6 +71,7 @@ borderRadius: BorderRadius.circular(10),
 ),
 SizedBox(height: 20),
 TextFormField(
+  controller: Password,
 obscureText: true,
 validator: (value) {
 if (value == null || value.isEmpty) {
@@ -111,7 +117,11 @@ SizedBox(
 width: double.infinity,
 height: 50,
 child: ElevatedButton(
+  
 onPressed: () {
+  if(_formSignInKey.currentState!.validate()){
+    Signin(email.text, Password.text);
+  }
    Navigator.push(
   context,
   MaterialPageRoute(builder: (context) => Homescreen()),

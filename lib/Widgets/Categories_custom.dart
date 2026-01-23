@@ -13,7 +13,7 @@ class Categories extends StatelessWidget {
           CircleAvatar(
             radius: 40,
             backgroundColor: const Color.fromARGB(255, 208, 202, 202),
-            backgroundImage: AssetImage(imagepath,),
+            backgroundImage: NetworkImage(imagepath,),
           ),
           SizedBox(height: 10),
           Text(texts)

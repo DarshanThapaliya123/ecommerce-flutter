@@ -1,6 +1,8 @@
 
 import 'package:ecommerce/Admin/Add%20Product.dart';
 import 'package:ecommerce/Admin/AddCategories.dart';
+import 'package:ecommerce/Authentication/Signup.dart';
+import 'package:ecommerce/Authentication/SplashScreen.dart';
 import 'package:ecommerce/Screens/AllProduct.dart';
 import 'package:ecommerce/Screens/HomeScreen.dart';
 import 'package:ecommerce/Screens/Productdetails.dart';
@@ -34,7 +36,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Flutter Demo',
      
-      home:Homescreen()
+      home:Splashscreen()
     );
   }
 }
